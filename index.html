@@ -604,60 +604,47 @@ section:first-child {
 }
 /* ===== Playground styles ===== */
 #rain {
-	position: fixed; inset: 0;
-	width: 100%; height: 100%;
-	z-index: 0; pointer-events: none;
-	opacity: 0.07;
+	position: fixed; inset: 0; width: 100%; height: 100%;
+	z-index: 0; pointer-events: none; opacity: 0.07;
 }
 main.notion-shell { position: relative; z-index: 1; }
+.notion-shell { padding: 48px 18px 72px; }
 
 .notion-hero h1 {
 	background: linear-gradient(135deg, var(--notion-blue), var(--notion-chart-4), var(--notion-chart-3));
-	-webkit-background-clip: text; background-clip: text;
-	-webkit-text-fill-color: transparent;
+	-webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
 }
 .tag-row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 14px; }
 .tag {
 	font-size: 12px; font-family: ui-monospace, Menlo, monospace;
 	padding: 4px 10px; border-radius: 999px;
-	background: var(--notion-gray-bg); border: 1px solid var(--notion-border-soft);
-	color: var(--notion-text-soft);
+	background: var(--notion-gray-bg); border: 1px solid var(--notion-border-soft); color: var(--notion-text-soft);
 }
 
-.conv-grid {
-	display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
-}
+.conv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
 @media (max-width: 820px) { .conv-grid { grid-template-columns: 1fr; } }
 .conv-panel {
-	background: var(--notion-surface);
-	border: 1px solid var(--notion-border);
-	border-radius: 14px; padding: 20px;
-	box-shadow: var(--notion-shadow);
-	display: flex; flex-direction: column; gap: 14px;
+	background: var(--notion-surface); border: 1px solid var(--notion-border);
+	border-radius: 14px; padding: 20px; box-shadow: var(--notion-shadow);
+	display: flex; flex-direction: column; gap: 14px; scroll-margin-top: 16px;
 }
 .conv-panel h3 { display: flex; align-items: center; gap: 8px; font-size: 17px; }
 
 .dropzone {
-	border: 2px dashed var(--notion-border);
-	border-radius: 12px; padding: 30px 16px; text-align: center;
+	border: 2px dashed var(--notion-border); border-radius: 12px; padding: 30px 16px; text-align: center;
 	color: var(--notion-text-soft); cursor: pointer;
-	transition: border-color 150ms, background 150ms, transform 150ms;
-	background: var(--notion-bg-soft);
+	transition: border-color 150ms, background 150ms, transform 150ms; background: var(--notion-bg-soft);
 }
-.dropzone:hover, .dropzone.drag {
-	border-color: var(--notion-blue); background: var(--notion-blue-bg);
-	color: var(--notion-text); transform: translateY(-2px);
-}
+.dropzone:hover, .dropzone.drag { border-color: var(--notion-blue); background: var(--notion-blue-bg); color: var(--notion-text); transform: translateY(-2px); }
+.dropzone:active { transform: scale(0.99); }
 .dropzone strong { color: var(--notion-blue); }
 .dropzone .big-emoji { font-size: 30px; display: block; margin-bottom: 6px; }
 
 .preview-wrap { display: none; flex-direction: column; gap: 8px; align-items: center;
-	padding: 12px; background: var(--notion-bg-soft); border-radius: 10px;
-	border: 1px solid var(--notion-border-soft); }
-.preview-wrap.show { display: flex; }
+	padding: 12px; background: var(--notion-bg-soft); border-radius: 10px; border: 1px solid var(--notion-border-soft); }
+.preview-wrap.show { display: flex; animation: fade 350ms ease; }
 .preview-wrap img {
-	max-height: 200px; width: auto; object-fit: contain;
-	border: 1px solid var(--notion-border-soft);
+	max-height: 200px; width: auto; object-fit: contain; border: 1px solid var(--notion-border-soft);
 	background:
 		linear-gradient(45deg, var(--notion-border-soft) 25%, transparent 25%),
 		linear-gradient(-45deg, var(--notion-border-soft) 25%, transparent 25%),
@@ -667,63 +654,68 @@ main.notion-shell { position: relative; z-index: 1; }
 }
 .file-meta { font-size: 13px; color: var(--notion-text-soft); }
 .btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.btn-row button { flex: 1 1 auto; }
 .opt-row { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--notion-text-soft); }
 .opt-row label { display: inline; margin: 0; font-weight: 500; color: var(--notion-text-soft); }
-textarea.b64 {
-	width: 100%; min-height: 130px;
-	font-family: ui-monospace, Menlo, monospace; font-size: 12px; word-break: break-all;
-}
-.btn-ghost { background: var(--notion-surface) !important; color: var(--notion-text) !important;
-	border: 1px solid var(--notion-border) !important; }
+textarea.b64 { width: 100%; min-height: 120px; font-family: ui-monospace, Menlo, monospace; font-size: 13px; word-break: break-all; }
+.btn-ghost { background: var(--notion-surface) !important; color: var(--notion-text) !important; border: 1px solid var(--notion-border) !important; }
 .btn-ghost:hover { background: var(--notion-surface-hover) !important; }
+.btn-accent { background: var(--notion-chart-3) !important; }
+.btn-accent:hover { background: color-mix(in srgb, var(--notion-chart-3) 82%, black) !important; }
 .error-msg { color: var(--notion-red); font-size: 13px; display: none; }
 .error-msg.show { display: block; }
+.hint { font-size: 12px; color: var(--notion-text-faint); text-align: center; margin: 0; }
 
 /* ===== "Behind the photo" reveal ===== */
 .reveal { display: none; margin-top: 8px; }
 .reveal.show { display: block; animation: fade 400ms ease; }
 @keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-
 .notion-stat-value.count { font-variant-numeric: tabular-nums; }
 
-.fun-line {
-	margin-top: 12px; font-size: 14px; padding: 12px 14px;
-	background: var(--notion-yellow-bg); border: 1px solid var(--notion-border-soft);
-	border-radius: 10px;
-}
+.fun-line { margin-top: 12px; font-size: 14px; padding: 12px 14px; background: var(--notion-yellow-bg);
+	border: 1px solid var(--notion-border-soft); border-radius: 10px; }
 .fun-line b { color: var(--notion-orange); }
 
-.num-grid {
-	margin-top: 14px;
-	display: grid; grid-template-columns: repeat(12, 1fr); gap: 3px;
-	border-radius: 10px; overflow: hidden;
-}
+.num-grid { margin-top: 14px; display: grid; grid-template-columns: repeat(12, 1fr); gap: 3px; border-radius: 10px; overflow: hidden; }
 .num-chip {
-	aspect-ratio: 1; border-radius: 4px;
-	display: flex; flex-direction: column; align-items: center; justify-content: center;
-	font-family: ui-monospace, Menlo, monospace; font-size: 7px; line-height: 1.15;
-	transition: transform 120ms;
+	aspect-ratio: 1; border-radius: 4px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+	font-family: ui-monospace, Menlo, monospace; font-size: 7px; line-height: 1.15; transition: transform 120ms;
 }
-.num-chip:hover { transform: scale(1.35); z-index: 2; box-shadow: 0 2px 10px rgba(0,0,0,.25); }
+.num-chip:hover, .num-chip:active { transform: scale(1.4); z-index: 2; box-shadow: 0 2px 10px rgba(0,0,0,.25); }
 .grid-cap { font-size: 12px; color: var(--notion-text-faint); margin-top: 8px; text-align: center; }
 
 /* ===== toast + number confetti ===== */
-.toast {
-	position: fixed; bottom: 24px; left: 50%;
-	transform: translateX(-50%) translateY(20px);
-	background: var(--notion-text); color: var(--notion-bg);
-	padding: 10px 18px; border-radius: 8px; font-size: 14px; font-weight: 500;
-	opacity: 0; pointer-events: none; transition: opacity 200ms, transform 200ms; z-index: 50;
-}
+.toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px);
+	background: var(--notion-text); color: var(--notion-bg); padding: 11px 18px; border-radius: 8px;
+	font-size: 14px; font-weight: 500; opacity: 0; pointer-events: none; transition: opacity 200ms, transform 200ms;
+	z-index: 50; max-width: 90vw; text-align: center; }
 .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-.confetti-num {
-	position: fixed; font-family: ui-monospace, Menlo, monospace; font-weight: 700;
-	pointer-events: none; z-index: 60; will-change: transform, opacity;
+.confetti-num { position: fixed; font-family: ui-monospace, Menlo, monospace; font-weight: 700; pointer-events: none; z-index: 60; will-change: transform, opacity; }
+
+/* ===== MOBILE ===== */
+@media (max-width: 760px) {
+	.notion-shell { padding: 32px 14px 64px; }
+	.conv-panel { padding: 16px; border-radius: 12px; }
+	.notion-hero p { font-size: 15px; }
+	/* bigger tap targets + no iOS zoom on focus */
+	button, [type="button"] { min-height: 46px; font-size: 15px; padding: 10px 16px; }
+	input, select, textarea { font-size: 16px; }
+	textarea.b64 { font-size: 13px; min-height: 110px; }
+	.btn-row button { flex: 1 1 100%; }
+	.btn-row .btn-ghost { flex: 1 1 calc(50% - 4px); }
+	.dropzone { padding: 26px 12px; }
+	.num-grid { grid-template-columns: repeat(8, 1fr); gap: 2px; }
+	.num-chip { font-size: 8px; border-radius: 3px; }
+	.num-chip:hover { transform: none; box-shadow: none; }
+	.tag { font-size: 11px; }
+}
+@media (max-width: 420px) {
+	.num-grid { grid-template-columns: repeat(6, 1fr); }
 }
 
 @media (prefers-reduced-motion: reduce) {
 	#rain { display: none; }
-	.num-chip { transition: none; }
+	.num-chip, .preview-wrap.show, .reveal.show { animation: none !important; transition: none; }
 }
 </style>
 </head>
@@ -733,12 +725,12 @@ textarea.b64 {
 <section class="notion-hero">
 	<span class="notion-eyebrow">Image Playground</span>
 	<h1>Foto kamu = kumpulan angka</h1>
-	<p>Upload gambar, lalu lihat sendiri gimana dia "diintip" komputer: deretan angka & string Base64. Ubah dua arah, semua jalan 100% di browser kamu.</p>
+	<p>Upload gambar, lihat sendiri gimana dia "diintip" komputer: deretan angka &amp; string Base64. Ubah dua arah, semua jalan 100% di browser kamu.</p>
 	<div class="tag-row">
 		<span class="tag">drag &amp; drop</span>
-		<span class="tag">paste dari clipboard</span>
+		<span class="tag">Ctrl+V / paste</span>
 		<span class="tag">lihat angka asli</span>
-		<span class="tag">offline-friendly</span>
+		<span class="tag">tanpa nyalin manual</span>
 	</div>
 </section>
 
@@ -752,13 +744,16 @@ textarea.b64 {
 
 <section class="conv-grid">
 	<!-- Image -> Base64 -->
-	<article class="conv-panel">
+	<article class="conv-panel" id="panelLeft">
 		<h3>🖼️ Gambar → Angka</h3>
 		<div class="dropzone" id="dropzone">
 			<span class="big-emoji">📥</span>
-			<p style="margin:0">Tarik &amp; lepas gambar<br>atau <strong>klik buat pilih</strong> — bisa juga <strong>Ctrl+V</strong></p>
+			<p style="margin:0">Tarik &amp; lepas gambar<br>atau <strong>ketuk buat pilih</strong> — bisa juga <strong>paste</strong></p>
 			<p class="file-meta" style="margin:6px 0 0">PNG, JPG, GIF, WEBP, SVG…</p>
 			<input type="file" id="fileInput" accept="image/*" hidden>
+		</div>
+		<div class="btn-row">
+			<button id="sampleBtn" class="btn-ghost">🎲 Pakai gambar contoh</button>
 		</div>
 		<div class="preview-wrap" id="imgPreviewWrap">
 			<img id="imgPreview" alt="preview">
@@ -791,7 +786,7 @@ textarea.b64 {
 			</div>
 			<p class="fun-line" id="funLine"></p>
 			<div class="num-grid" id="numGrid"></div>
-			<p class="grid-cap">Tiap kotak = 1 pixel (sampel). Angkanya = nilai Merah / Hijau / Biru-nya. Hover buat zoom 🔍</p>
+			<p class="grid-cap">Tiap kotak = 1 pixel (sampel). Angkanya = nilai Merah / Hijau / Biru. Ketuk/hover buat zoom 🔍</p>
 		</div>
 
 		<div class="opt-row">
@@ -800,14 +795,18 @@ textarea.b64 {
 		</div>
 		<textarea class="b64" id="b64Output" placeholder="Hasil Base64 muncul di sini…" readonly></textarea>
 		<div class="btn-row">
-			<button id="copyBtn">📋 Copy</button>
+			<button id="sendRight" class="btn-accent">➡️ Langsung jadiin gambar lagi</button>
+		</div>
+		<p class="hint">↑ sekali ketuk, Base64-nya dikirim ke panel kanan otomatis — nggak perlu nyalin string panjang 😌</p>
+		<div class="btn-row">
+			<button id="copyBtn" class="btn-ghost">📋 Copy</button>
 			<button id="downloadTxtBtn" class="btn-ghost">⬇️ .txt</button>
 			<button id="clearLeft" class="btn-ghost">Reset</button>
 		</div>
 	</article>
 
 	<!-- Base64 -> Image -->
-	<article class="conv-panel">
+	<article class="conv-panel" id="panelRight">
 		<h3>🔡 Angka → Gambar</h3>
 		<textarea class="b64" id="b64Input" placeholder="Tempel string Base64 di sini (boleh pakai prefix data:image/... atau tanpa)…"></textarea>
 		<div class="btn-row">
@@ -825,8 +824,8 @@ textarea.b64 {
 		<div class="notion-callout" data-tone="green" style="margin-top:auto">
 			<div>💡</div>
 			<div>
-				<strong>Iseng dikit</strong>
-				<p>Copy hasil dari panel kiri, tempel ke sini, terus sulap balik. Bukti kalau gambar &amp; angka itu hal yang sama.</p>
+				<strong>Tips</strong>
+				<p>Dari panel kiri, ketuk "Langsung jadiin gambar lagi" — Base64-nya nyebrang ke sini tanpa kamu harus copy-paste manual.</p>
 			</div>
 		</div>
 	</article>
@@ -841,21 +840,20 @@ textarea.b64 {
 (function () {
 	const $ = (id) => document.getElementById(id);
 	const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+	const isSmall = window.matchMedia("(max-width: 600px)").matches;
 	const toast = $("toast");
 	let toastTimer;
 	function showToast(msg) {
 		toast.textContent = msg; toast.classList.add("show");
-		clearTimeout(toastTimer);
-		toastTimer = setTimeout(() => toast.classList.remove("show"), 1800);
+		clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove("show"), 1800);
 	}
+	function buzz(ms) { if (navigator.vibrate) { try { navigator.vibrate(ms); } catch (e) {} } }
 	function fmtBytes(b) {
 		if (b < 1024) return b + " B";
 		if (b < 1048576) return (b / 1024).toFixed(1) + " KB";
 		return (b / 1048576).toFixed(2) + " MB";
 	}
 	const nf = new Intl.NumberFormat("id-ID");
-
-	// counter animation
 	function animateCount(el, target) {
 		if (reduceMotion) { el.textContent = nf.format(target); return; }
 		const dur = 900, start = performance.now();
@@ -894,18 +892,14 @@ textarea.b64 {
 		const px = w * h, nums = px * 3;
 		const b64 = (currentDataURI.split(",")[1] || "").length;
 		$("statDim").textContent = w + " × " + h;
-		animateCount($("statPx"), px);
-		animateCount($("statNum"), nums);
-		animateCount($("statB64"), b64);
-		// fun line: kalau diketik manual 2 angka/detik
+		animateCount($("statPx"), px); animateCount($("statNum"), nums); animateCount($("statB64"), b64);
 		const secs = nums / 2;
 		$("funLine").innerHTML = "Foto ini disusun dari <b>" + nf.format(nums) +
-			"</b> angka. Kalau kamu ngetik satu per satu (2 angka/detik tanpa istirahat), butuh <b>" +
-			humanTime(secs) + "</b>. Untungnya komputer cuma butuh sepersekian detik 😄";
+			"</b> angka. Kalau diketik manual (2 angka/detik tanpa berhenti), butuh <b>" +
+			humanTime(secs) + "</b>. Komputer cuma butuh sepersekian detik 😄";
 		drawNumberGrid();
 		$("reveal").classList.add("show");
 	}
-
 	function humanTime(s) {
 		if (s < 60) return Math.round(s) + " detik";
 		if (s < 3600) return (s / 60).toFixed(1) + " menit";
@@ -913,31 +907,24 @@ textarea.b64 {
 		if (s < 31536000) return (s / 86400).toFixed(1) + " hari";
 		return (s / 31536000).toFixed(1) + " tahun";
 	}
-
 	function drawNumberGrid() {
-		const cols = 12, rows = 6;
-		const c = document.createElement("canvas");
-		c.width = cols; c.height = rows;
+		const cols = isSmall ? 6 : 12, rows = 6;
+		const c = document.createElement("canvas"); c.width = cols; c.height = rows;
 		const ctx = c.getContext("2d");
 		try { ctx.drawImage(imgPreview, 0, 0, cols, rows); } catch (e) { return; }
-		let data;
-		try { data = ctx.getImageData(0, 0, cols, rows).data; } catch (e) { return; }
-		const grid = $("numGrid");
-		grid.innerHTML = "";
+		let data; try { data = ctx.getImageData(0, 0, cols, rows).data; } catch (e) { return; }
+		const grid = $("numGrid"); grid.innerHTML = "";
 		for (let i = 0; i < cols * rows; i++) {
 			const r = data[i*4], g = data[i*4+1], b = data[i*4+2];
-			const chip = document.createElement("div");
-			chip.className = "num-chip";
+			const chip = document.createElement("div"); chip.className = "num-chip";
 			chip.style.background = "rgb(" + r + "," + g + "," + b + ")";
-			const lum = 0.299*r + 0.587*g + 0.114*b;
-			chip.style.color = lum > 140 ? "#000" : "#fff";
+			const lum = 0.299*r + 0.587*g + 0.114*b; chip.style.color = lum > 140 ? "#000" : "#fff";
 			chip.title = "R:" + r + " G:" + g + " B:" + b;
 			chip.innerHTML = "<span>" + r + "</span><span>" + g + "</span><span>" + b + "</span>";
-			if (!reduceMotion) { chip.style.opacity = "0"; setTimeout(() => { chip.style.transition = "opacity 300ms"; chip.style.opacity = "1"; }, i * 12); }
+			if (!reduceMotion) { chip.style.opacity = "0"; setTimeout(() => { chip.style.transition = "opacity 300ms"; chip.style.opacity = "1"; }, i * 10); }
 			grid.appendChild(chip);
 		}
 	}
-
 	function renderOutput() {
 		if (!currentDataURI) return;
 		b64Output.value = withPrefix.checked ? currentDataURI : (currentDataURI.split(",")[1] || "");
@@ -953,12 +940,30 @@ textarea.b64 {
 		for (const it of items) { if (it.type && it.type.startsWith("image/")) { handleFile(it.getAsFile()); break; } }
 	});
 
+	// random sample image generator
+	$("sampleBtn").addEventListener("click", (ev) => {
+		ev.stopPropagation();
+		const c = document.createElement("canvas"); c.width = 280; c.height = 200;
+		const ctx = c.getContext("2d");
+		const palette = [["#2783de","#bf8eda"],["#72bc8f","#eac26b"],["#de9255","#e56458"],["#4fb9c9","#5e9fe8"]];
+		const pick = palette[Math.floor(Math.random()*palette.length)];
+		const grad = ctx.createLinearGradient(0,0,280,200);
+		grad.addColorStop(0, pick[0]); grad.addColorStop(1, pick[1]);
+		ctx.fillStyle = grad; ctx.fillRect(0,0,280,200);
+		for (let i=0;i<6;i++){ ctx.globalAlpha=0.18; ctx.fillStyle=i%2?"#fff":"#000";
+			ctx.beginPath(); ctx.arc(Math.random()*280, Math.random()*200, 20+Math.random()*50, 0, Math.PI*2); ctx.fill(); }
+		ctx.globalAlpha=1; ctx.font="64px serif"; ctx.textAlign="center"; ctx.textBaseline="middle";
+		const emo = ["🔥","🚀","🌟","🎮","🧠","📸","✨"][Math.floor(Math.random()*7)];
+		ctx.fillText(emo, 140, 104);
+		c.toBlob((blob) => { handleFile(new File([blob], "contoh.png", { type: "image/png" })); }, "image/png");
+		buzz(10);
+	});
+
 	$("copyBtn").addEventListener("click", async (ev) => {
 		if (!b64Output.value) { showToast("Belum ada hasil"); return; }
 		try { await navigator.clipboard.writeText(b64Output.value); }
 		catch { b64Output.select(); document.execCommand("copy"); }
-		showToast("Tersalin ✓");
-		numberBurst(ev.clientX, ev.clientY);
+		showToast("Tersalin ✓"); numberBurst(ev.clientX, ev.clientY); buzz(10);
 	});
 	$("downloadTxtBtn").addEventListener("click", () => {
 		if (!b64Output.value) { showToast("Belum ada hasil"); return; }
@@ -971,11 +976,20 @@ textarea.b64 {
 		$("reveal").classList.remove("show"); fileInput.value = "";
 	});
 
+	// >>> tombol "langsung jadiin gambar lagi" (tanpa nyalin manual) <<<
+	$("sendRight").addEventListener("click", (ev) => {
+		if (!currentDataURI && !b64Output.value) { showToast("Upload gambar dulu ya"); return; }
+		const payload = currentDataURI || b64Output.value;
+		b64Input.value = payload;
+		runDecode(ev.clientX, ev.clientY);
+		$("panelRight").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+		showToast("Base64 dikirim ke panel kanan →"); buzz(15);
+	});
+
 	// ---------- Base64 -> Image ----------
 	const b64Input = $("b64Input"), decPreview = $("decPreview"), decPreviewWrap = $("decPreviewWrap");
 	const decMeta = $("decMeta"), decodeError = $("decodeError"), downloadImgBtn = $("downloadImgBtn");
 	let decodedSrc = "", decodedExt = "png";
-
 	function normalizeToDataURI(raw) {
 		let s = (raw || "").trim(); if (!s) return null;
 		if (s.startsWith("data:")) return s;
@@ -991,7 +1005,7 @@ textarea.b64 {
 		const m = /^data:image\/([a-z0-9.+-]+)/i.exec(uri); if (!m) return "png";
 		let e = m[1].toLowerCase(); if (e === "jpeg") e = "jpg"; if (e === "svg+xml") e = "svg"; return e;
 	}
-	$("decodeBtn").addEventListener("click", (ev) => {
+	function runDecode(cx, cy) {
 		decodeError.classList.remove("show");
 		const uri = normalizeToDataURI(b64Input.value);
 		if (!uri) { decodeError.classList.add("show"); return; }
@@ -1001,14 +1015,15 @@ textarea.b64 {
 			decPreview.src = uri; decPreviewWrap.classList.add("show");
 			decMeta.textContent = test.naturalWidth + " × " + test.naturalHeight + " px • ." + decodedExt;
 			downloadImgBtn.style.display = "inline-flex";
-			numberBurst(ev.clientX, ev.clientY);
+			numberBurst(cx, cy);
 		};
 		test.onerror = () => {
 			decPreviewWrap.classList.remove("show"); downloadImgBtn.style.display = "none";
 			decodeError.classList.add("show");
 		};
 		test.src = uri;
-	});
+	}
+	$("decodeBtn").addEventListener("click", (ev) => runDecode(ev.clientX, ev.clientY));
 	downloadImgBtn.addEventListener("click", () => {
 		if (!decodedSrc) return;
 		const a = document.createElement("a"); a.href = decodedSrc; a.download = "decoded-image." + decodedExt; a.click();
@@ -1024,25 +1039,21 @@ textarea.b64 {
 		x = x || window.innerWidth / 2; y = y || window.innerHeight / 2;
 		const colors = ["#2783de", "#72bc8f", "#eac26b", "#bf8eda", "#de9255"];
 		for (let i = 0; i < 16; i++) {
-			const el = document.createElement("span");
-			el.className = "confetti-num";
+			const el = document.createElement("span"); el.className = "confetti-num";
 			el.textContent = Math.floor(Math.random() * 256);
-			el.style.left = x + "px"; el.style.top = y + "px";
-			el.style.color = colors[i % colors.length];
-			el.style.fontSize = (10 + Math.random() * 8) + "px";
-			document.body.appendChild(el);
+			el.style.left = x + "px"; el.style.top = y + "px"; el.style.color = colors[i % colors.length];
+			el.style.fontSize = (10 + Math.random() * 8) + "px"; document.body.appendChild(el);
 			const ang = Math.random() * Math.PI * 2, dist = 40 + Math.random() * 80;
 			const dx = Math.cos(ang) * dist, dy = Math.sin(ang) * dist - 40;
-			el.animate([
-				{ transform: "translate(0,0) scale(1)", opacity: 1 },
-				{ transform: "translate(" + dx + "px," + dy + "px) scale(0.6)", opacity: 0 }
-			], { duration: 800 + Math.random() * 400, easing: "cubic-bezier(.2,.7,.3,1)" }).onfinish = () => el.remove();
+			el.animate([{ transform: "translate(0,0) scale(1)", opacity: 1 },
+				{ transform: "translate(" + dx + "px," + dy + "px) scale(0.6)", opacity: 0 }],
+				{ duration: 800 + Math.random() * 400, easing: "cubic-bezier(.2,.7,.3,1)" }).onfinish = () => el.remove();
 		}
 	}
 
 	// ---------- matrix number rain ----------
 	(function rain() {
-		if (reduceMotion) return;
+		if (reduceMotion || isSmall) return; // hemat baterai di HP kecil
 		const cv = $("rain"), ctx = cv.getContext("2d");
 		let cols, drops, fontSize = 14;
 		function resize() {
@@ -1057,8 +1068,7 @@ textarea.b64 {
 			ctx.fillStyle = dark ? "#5e9fe8" : "#2783de";
 			ctx.font = fontSize + "px ui-monospace, monospace";
 			for (let i = 0; i < cols; i++) {
-				const ch = Math.floor(Math.random() * 256);
-				ctx.fillText(ch, i * fontSize, drops[i] * fontSize);
+				ctx.fillText(Math.floor(Math.random() * 256), i * fontSize, drops[i] * fontSize);
 				if (drops[i] * fontSize > cv.height && Math.random() > 0.975) drops[i] = 0;
 				drops[i] += 0.5;
 			}
